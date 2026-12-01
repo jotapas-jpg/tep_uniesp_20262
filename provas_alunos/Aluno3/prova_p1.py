@@ -8,8 +8,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME = "João Pedro Simão Barros"       # preencha com seu nome completo
+MATRICULA = "2026211510459"  # preencha com sua matrícula
 
 
 # ---------------------------------------------------------------------------
@@ -20,10 +20,23 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # pequeno trecho de código criando e acessando um elemento de cada estrutura.
 # ---------------------------------------------------------------------------
 
-resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
-"""
+#Uma lista é uma estrutura usada para guardar vários valores em uma sequência. Cada elemento possui uma posição (índice), começando em 0. Ela é indicada quando precisamos armazenar vários itens do mesmo tipo ou organizar dados em ordem; Um dicionário é uma estrutura que armazena informações no formato chave: valor. Em vez de acessar os dados pela posição, acessamos pela chave. Ele é indicado para guardar informações relacionadas entre si.
 
+#exemplo lista:guardar as notas de um aluno.
+
+notas = [7.5, 8.0, 9.2]
+
+print(notas[1])   # Acessa a segunda nota
+
+#exemplo dicionário: guardar os dados de um aluno.
+
+aluno = {
+    "nome": "João",
+    "idade": 20,
+    "curso": "Sistemas para Internet"
+}
+
+print(aluno["nome"])   # Acessa o nome do aluno
 
 # ---------------------------------------------------------------------------
 # PROBLEMA 1
@@ -53,8 +66,18 @@ Escreva sua resposta aqui, substituindo este texto.
 # ---------------------------------------------------------------------------
 
 def alunos_aprovados(alunos, media_minima=6.0):
-    # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    aprovados = []
+
+    for aluno in alunos:
+        if len(aluno["notas"]) > 0:
+            media = sum(aluno["notas"]) / len(aluno["notas"])
+
+            if media >= media_minima:
+                aprovados.append(aluno["nome"])
+
+    aprovados.sort()
+
+    return aprovados
 
 
 # ---------------------------------------------------------------------------
